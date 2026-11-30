@@ -1,4 +1,15 @@
-import { LayoutDashboard, Logs, type LucideIcon, Mail, Mails, Settings, User, UserCog, Users } from "lucide-react";
+import {
+  LayoutDashboard,
+  Logs,
+  type LucideIcon,
+  Mail,
+  Mails,
+  Settings,
+  Tags,
+  User,
+  UserCog,
+  Users,
+} from "lucide-react";
 
 export type NavBadge = "new" | "soon";
 
@@ -48,6 +59,12 @@ export const sidebarItems: NavGroup[] = [
         title: "Home",
         url: "/dashboard/default",
         icon: LayoutDashboard,
+      },
+      {
+        id: "genre",
+        title: "Genre",
+        url: "/dashboard/genres",
+        icon: Tags,
       },
     ],
   },
