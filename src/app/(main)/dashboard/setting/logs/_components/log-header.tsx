@@ -109,6 +109,7 @@ export function LogHeader({
             placeholder="Enter name or email"
             name="search"
             id="search"
+            autoComplete="off"
             value={search}
             onChange={(event) => {
               handleSearch(event.target.value);
