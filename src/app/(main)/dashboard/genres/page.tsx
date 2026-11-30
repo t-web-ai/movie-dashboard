@@ -57,17 +57,6 @@ export default function Page() {
     }
   }, [genres]);
 
-  function openUpdateModal(id: string) {
-    selectUpdateId(id);
-    if (!genres) return;
-    const genre = genres.find(({ _id }) => _id === id);
-    if (!genre) return;
-    genreUpdateForm.reset({
-      id: genre._id,
-      name: genre.name,
-    });
-  }
-
   if (!mounted)
     return (
       <div className="flex flex-col gap-2">
@@ -115,7 +104,7 @@ export default function Page() {
             closeDeleteModal={removeDeleteId}
             isDeleting={isGenreDeleting}
             onDelete={deleteGenre}
-            openUpdateModal={openUpdateModal}
+            openUpdateModal={selectUpdateId}
             closeUpdateModal={removeUpdateId}
             isUpdating={isGenreUpdating}
             onUpdate={updateGenre}

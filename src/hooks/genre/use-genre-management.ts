@@ -138,6 +138,14 @@ export function useGenreManagement() {
 
   function selectUpdateId(id: string) {
     setUpdateId(id);
+
+    const genre = genres?.find(({ _id }) => _id === id);
+    if (!genre) return;
+
+    genreUpdateForm.reset({
+      id: genre._id,
+      name: genre.name,
+    });
   }
 
   function removeUpdateId() {
