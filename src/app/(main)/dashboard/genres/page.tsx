@@ -131,7 +131,7 @@ export default function Page() {
       {!genresResponseLoading && !foundCount && (
         <div className="flex h-[50dvh] flex-col items-center justify-center gap-2 p-5">
           <Tags size={80} className="text-muted-foreground" />
-          <div className="shrink-0 text-sm">No Genress</div>
+          <div className="shrink-0 text-sm">No Genres</div>
         </div>
       )}
     </div>

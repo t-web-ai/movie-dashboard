@@ -47,7 +47,7 @@ export function GenreCreateModal({ isOpen, closeModal, onCreate, isCreating, gen
               <Button variant="outline" className="h-10 w-fit px-5" onClick={closeModal} disabled={isCreating}>
                 Cancel
               </Button>
-              <Button className="h-10 min-w-40" onClick={onCreate} disabled={isCreating}>
+              <Button className="h-10 min-w-36" onClick={onCreate} disabled={isCreating}>
                 {isCreating ? <Spinner /> : "Create Genre"}
               </Button>
             </div>

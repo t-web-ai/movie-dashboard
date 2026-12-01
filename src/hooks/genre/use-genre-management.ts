@@ -22,16 +22,6 @@ export function useGenreManagement() {
   const [search, setSearch] = useState<string>("");
   const [deboundSearch, setDeboundSearch] = useState<string>("");
 
-  const [deleteId, setDeleteId] = useState<string | undefined>();
-
-  function selectDeleteId(id: string) {
-    setDeleteId(id);
-  }
-
-  function removeDeleteId() {
-    setDeleteId(undefined);
-  }
-
   function handlePage(page: number) {
     if (page >= 1) {
       setPage(page);
@@ -73,26 +63,14 @@ export function useGenreManagement() {
   const foundCount = genresPagination?.foundCount ?? 0;
   const totalCount = genresPagination?.totalCount ?? 0;
 
-  const deleteGenreMutation = useDeleteGenreMutation();
-  async function deleteGenre() {
-    if (!deleteId) return null;
-    try {
-      const response = await deleteGenreMutation.mutateAsync(deleteId);
-      toast.success(response.message);
-      removeDeleteId();
-    } catch (error) {
-      handleResponseError(error);
-    }
-  }
-
-  const [isOpenCreateGenreModal, setOpenCreateModal] = useState(false);
+  const [isOpenCreateGenreModal, setOpenCreateGenreModal] = useState(false);
 
   function openCreateGenreModal() {
-    setOpenCreateModal(true);
+    setOpenCreateGenreModal(true);
   }
 
   function closeCreateGenreModal() {
-    setOpenCreateModal(false);
+    setOpenCreateGenreModal(false);
   }
 
   const genreCreateForm = useForm<GenreCreateInput>({
@@ -109,26 +87,6 @@ export function useGenreManagement() {
       toast.success(response.message);
       closeCreateGenreModal();
       genreCreateForm.reset();
-    } catch (error) {
-      handleResponseError(error);
-    }
-  }
-
-  const genreUpdateForm = useForm<GenreUpdateInput>({
-    defaultValues: {
-      id: "",
-      name: "",
-    },
-    resolver: zodResolver(GenreUpdateSchema),
-  });
-
-  const updateGenreMutation = useUpdateGenreMutation();
-  async function updateGenre(data: GenreUpdateInput) {
-    if (!updateId) return null;
-    try {
-      const response = await updateGenreMutation.mutateAsync({ ...data, id: updateId });
-      toast.success(response.message);
-      removeUpdateId();
     } catch (error) {
       handleResponseError(error);
     }
@@ -152,6 +110,48 @@ export function useGenreManagement() {
     setUpdateId(undefined);
   }
 
+  const genreUpdateForm = useForm<GenreUpdateInput>({
+    defaultValues: {
+      id: "",
+      name: "",
+    },
+    resolver: zodResolver(GenreUpdateSchema),
+  });
+
+  const updateGenreMutation = useUpdateGenreMutation();
+  async function updateGenre(data: GenreUpdateInput) {
+    if (!updateId) return null;
+    try {
+      const response = await updateGenreMutation.mutateAsync({ ...data, id: updateId });
+      toast.success(response.message);
+      removeUpdateId();
+    } catch (error) {
+      handleResponseError(error);
+    }
+  }
+
+  const [deleteId, setDeleteId] = useState<string | undefined>();
+
+  function selectDeleteId(id: string) {
+    setDeleteId(id);
+  }
+
+  function removeDeleteId() {
+    setDeleteId(undefined);
+  }
+
+  const deleteGenreMutation = useDeleteGenreMutation();
+  async function deleteGenre() {
+    if (!deleteId) return null;
+    try {
+      const response = await deleteGenreMutation.mutateAsync(deleteId);
+      toast.success(response.message);
+      removeDeleteId();
+    } catch (error) {
+      handleResponseError(error);
+    }
+  }
+
   return {
     page,
     limit,
@@ -161,26 +161,29 @@ export function useGenreManagement() {
     totalPages,
     foundCount,
     totalCount,
-    deleteId,
-    isGenreDeleting: deleteGenreMutation.isPending,
     handlePage,
     handleLimit,
     handleSearch,
     clearFilters,
+
+    isOpenCreateGenreModal,
     genreCreateForm,
+    isGenreCreating: createGenreMutation.isPending,
     createGenre: genreCreateForm.handleSubmit(createGenre),
+    openCreateGenreModal,
+    closeCreateGenreModal,
+
+    isGenreUpdating: updateGenreMutation.isPending,
+    updateId,
     genreUpdateForm,
     updateGenre: genreUpdateForm.handleSubmit(updateGenre),
-    isGenreUpdating: genreUpdateForm.formState.isSubmitting,
-    isGenreCreating: genreCreateForm.formState.isSubmitting,
-    updateId,
     selectUpdateId,
     removeUpdateId,
+
+    deleteId,
+    isGenreDeleting: deleteGenreMutation.isPending,
     selectDeleteId,
     removeDeleteId,
     deleteGenre,
-    openCreateGenreModal,
-    closeCreateGenreModal,
-    isOpenCreateGenreModal,
   };
 }
