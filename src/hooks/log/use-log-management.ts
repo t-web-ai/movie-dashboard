@@ -15,7 +15,7 @@ export function useLogManagement() {
   const [limit, setLimit] = useState<number>(10);
   const [search, setSearch] = useState("");
   const [role, setRole] = useState<string>("all");
-  const [deboundSearch, setDeboundSearch] = useState<string>("");
+  const [debounceSearch, setDebounceSearch] = useState<string>("");
   const [type, setType] = useState<"user" | "audit">("user");
   const [createdBefore, setCreatedBefore] = useState<string>("");
   const [createdAfter, setCreatedAfter] = useState<string>("");
@@ -63,7 +63,7 @@ export function useLogManagement() {
   }
   useEffect(() => {
     const timer = setTimeout(() => {
-      setDeboundSearch(search.trim());
+      setDebounceSearch(search.trim());
       setPage(1);
     }, 500);
     return () => clearTimeout(timer);
@@ -83,7 +83,7 @@ export function useLogManagement() {
     setPage(1);
     setLimit(10);
     setSearch("");
-    setDeboundSearch("");
+    setDebounceSearch("");
     setRole("all");
     setCreatedAfter("");
     setCreatedBefore("");
@@ -92,7 +92,7 @@ export function useLogManagement() {
   const { data: logsResponse, isLoading: logsResponseLoading } = useGetAllLogsQuery({
     page,
     limit,
-    search: deboundSearch ? deboundSearch : undefined,
+    search: debounceSearch ? debounceSearch : undefined,
     role: role !== "all" ? role : undefined,
     type,
     createdBefore: createdBefore ? createdBefore : undefined,

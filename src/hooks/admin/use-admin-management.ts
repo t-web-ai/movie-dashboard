@@ -28,7 +28,7 @@ export function useAdminManagement() {
   const [limit, setLimit] = useState<number>(10);
   const [search, setSearch] = useState<string>("");
   const [role, setRole] = useState<string>("all");
-  const [deboundSearch, setDeboundSearch] = useState<string>("");
+  const [debounceSearch, setDebounceSearch] = useState<string>("");
   const [status, setStatus] = useState<string>("all");
   const [createdBefore, setCreatedBefore] = useState<string>("");
   const [createdAfter, setCreatedAfter] = useState<string>("");
@@ -57,7 +57,7 @@ export function useAdminManagement() {
   }
   useEffect(() => {
     const timer = setTimeout(() => {
-      setDeboundSearch(search.trim());
+      setDebounceSearch(search.trim());
       setPage(1);
     }, 500);
     return () => clearTimeout(timer);
@@ -86,7 +86,7 @@ export function useAdminManagement() {
     setPage(1);
     setLimit(10);
     setSearch("");
-    setDeboundSearch("");
+    setDebounceSearch("");
     setStatus("all");
     setRole("all");
     setCreatedAfter("");
@@ -97,7 +97,7 @@ export function useAdminManagement() {
     page: page,
     limit: limit,
     status: status !== "all" ? status : undefined,
-    search: deboundSearch ? deboundSearch : undefined,
+    search: debounceSearch ? debounceSearch : undefined,
     role: role !== "all" ? role : undefined,
     createdBefore: createdBefore ? createdBefore : undefined,
     createdAfter: createdAfter ? createdAfter : undefined,
